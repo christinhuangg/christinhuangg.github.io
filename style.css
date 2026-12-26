@@ -1,0 +1,79 @@
+/* ---------- Basics ---------- */
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: "Fraunces", Georgia, serif;
+}
+
+
+/* ---------- Star and words in the middle ---------- */
+
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.star {
+  width: 48px;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+
+/* ---------- Copyright in the corner ---------- */
+
+footer {
+  position: fixed;
+  left: 32px;
+  bottom: 32px;
+  font-size: 13px;
+  color: #757575;
+}
+
+
+/* ---------- Fade in, one after another ---------- */
+
+.star,
+h1,
+footer {
+  animation: fade-in 1.5s ease both;
+}
+
+h1 {
+  animation-delay: 1s;
+}
+
+footer {
+  animation-delay: 2s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+
+/* ---------- No movement if animations are turned off ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  h1,
+  footer {
+    animation: none;
+  }
+}
