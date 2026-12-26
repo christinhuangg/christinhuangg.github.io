@@ -45,20 +45,15 @@ footer {
 }
 
 
-/* ---------- Fade in, one after another ---------- */
+/* ---------- Star and words fade in ---------- */
 
 .star,
-h1,
-footer {
+h1 {
   animation: fade-in 1.5s ease both;
 }
 
 h1 {
   animation-delay: 1s;
-}
-
-footer {
-  animation-delay: 2s;
 }
 
 @keyframes fade-in {
@@ -68,12 +63,26 @@ footer {
 }
 
 
+/* ---------- Colours that follow the mouse ---------- */
+
+.trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  /* keeps the colours away from the star and words */
+  -webkit-mask-image: radial-gradient(circle at center, transparent 60px, black 160px);
+  mask-image: radial-gradient(circle at center, transparent 60px, black 160px);
+}
+
+
 /* ---------- No movement if animations are turned off ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .star,
-  h1,
-  footer {
+  h1 {
     animation: none;
   }
 }
